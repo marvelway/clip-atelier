@@ -212,6 +212,27 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
 .modal .close{position:absolute;right:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#000;font-size:20px;font-weight:800;display:grid;place-items:center}
 .modal .mt{color:#cfcfdb;font-size:14px}
 
+/* results */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:30px 26px 32px;border-left:1px solid var(--line);position:relative;overflow:hidden}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.04em;line-height:1}
+.fact b i{font-style:normal;color:var(--accent)}
+.fact span{display:block;margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.45}
+.fact:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--accent),transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.fact:hover:after{transform:scaleX(1)}
+
+/* lead form */
+.leadform{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto 18px}
+.leadform input{flex:1 1 220px;min-width:0;padding:16px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 15px var(--body);outline:none;transition:border-color .25s,background .25s}
+.leadform input::placeholder{color:#7d7d8c;font-weight:600}
+.leadform input:focus{border-color:rgba(255,230,0,.55);background:rgba(255,230,0,.05)}
+.leadform .btn{flex:0 0 auto}
+.leadform-note{font-size:13px;color:var(--muted);margin:0 auto 8px;text-align:center}
+
+/* sticky mobile CTA */
+.stick{display:none}
+
 /* reveal */
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 [data-reveal].in{opacity:1;transform:none}
@@ -229,6 +250,12 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   .bigword{font-size:38vw}
 }
 @media(max-width:620px){
+  .facts{grid-template-columns:1fr}
+  .fact{border-left:0;padding-left:0}
+  .leadform{flex-direction:column}
+  .leadform .btn{width:100%;justify-content:center}
+  .stick{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:75;align-items:center;justify-content:center;gap:10px;padding:17px 22px;border-radius:999px;background:var(--accent);color:#0a0a0a;font-weight:800;font-size:16px;box-shadow:0 18px 50px -14px rgba(255,230,0,.6),0 0 0 1px rgba(0,0,0,.2);transition:opacity .3s}
+  body{padding-bottom:86px}
   .stats{grid-template-columns:1fr}
   .stat{border-left:0;padding-left:0}
   .steps{grid-template-columns:1fr}
@@ -249,7 +276,7 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
 <nav id="nav"><div class="wrap nav">
   <a class="logo" href="#top"><span class="mark"></span>КЛИП-АТЕЛЬЕ</a>
   <div class="navlinks">
-    <a href="#works">Работы</a><a href="#how">Процесс</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a>
+    <a href="#works">Работы</a><a href="#results">Результаты</a><a href="#how">Процесс</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a>
   </div>
   <a class="btn p sm" href="https://t.me/marvel_way">Написать<span class="arrow"></span></a>
 </div></nav>
@@ -353,6 +380,17 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   </div>
 </div></section>
 
+<section id="results"><div class="wrap">
+  <div class="kicker">Результаты</div>
+  <h2>Почему наш подход работает</h2>
+  <p class="sub">Короткий ролик выигрывает или теряет зрителя в первые секунды. Мы строим монтаж вокруг этого — а не «красиво порезать».</p>
+  <div class="facts">
+    <div class="fact" data-reveal><b>0–3 <i>сек</i></b><span>Хук-заголовок и старт с самой цепкой фразы: зритель не успевает пролистать.</span></div>
+    <div class="fact" data-reveal style="--d:.08s"><b>85% <i>без звука</i></b><span>Большую часть ленты смотрят с выключенным звуком — субтитры вшиты в кадр и читаются с любого расстояния.</span></div>
+    <div class="fact" data-reveal style="--d:.16s"><b>1 <i>из 6</i></b><span>Из двух часов отбираем шесть историй с завязкой и панчлайном — то, что понятно без контекста выпуска.</span></div>
+  </div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <div class="kicker">Процесс</div>
   <h2>Четыре шага — и ролики у вас</h2>
@@ -409,9 +447,14 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     <div class="kicker" style="justify-content:center">Попробовать</div>
     <h2>Пришлите ссылку на последний выпуск</h2>
     <p>Нарежу три ролика бесплатно и покажу, как это выглядит на вашем материале. Дальше — только если зайдёт.</p>
+    <form class="leadform" id="leadform">
+      <input id="lf-link" type="text" required placeholder="Ссылка на выпуск (YouTube / VK)">
+      <input id="lf-who" type="text" placeholder="Название канала или имя">
+      <button class="btn p" type="submit">Получить 3 ролика бесплатно<span class="arrow"></span></button>
+    </form>
+    <p class="leadform-note">Откроется чат в Telegram с готовым сообщением — останется нажать «отправить».</p>
     <div class="cta">
-      <a class="btn p" href="https://t.me/marvel_way">Написать в Telegram<span class="arrow"></span></a>
-      <a class="btn g" href="#works">Ещё раз посмотреть работы</a>
+      <a class="btn g" href="https://t.me/marvel_way">Написать в Telegram напрямую</a>
     </div>
     <div class="nick">Telegram: <span class="copy" id="copyNick">@marvel_way</span></div>
   </div>
@@ -421,6 +464,8 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   <span>© 2026 Клип-ателье · Shorts из длинного контента</span>
   <span>YouTube Shorts · Reels · VK Клипы</span>
 </footer>
+
+<a class="stick" id="stick" href="https://t.me/marvel_way">3 ролика бесплатно<span class="arrow"></span></a>
 
 <div class="modal" id="modal">
   <div class="box">
@@ -517,6 +562,28 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); flash('скопировано'); }
   };
   function flash(msg){ var old=c.textContent; c.textContent=msg; setTimeout(function(){ c.textContent=old; },1200); }
+
+  // lead form -> Telegram с предзаполненным текстом
+  var lf=document.getElementById('leadform');
+  if(lf){
+    lf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var link=document.getElementById('lf-link').value.trim();
+      var who=document.getElementById('lf-who').value.trim();
+      var msg='Привет! Хочу 3 демо-ролика из выпуска.\n\nСсылка: '+link;
+      if(who) msg+='\nКанал: '+who;
+      window.open('https://t.me/marvel_way?text='+encodeURIComponent(msg),'_blank');
+    });
+  }
+
+  // скрыть липкую кнопку, когда на экране финальный блок
+  var stick=document.getElementById('stick');
+  if(stick){
+    var fin=document.querySelector('.final');
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ stick.style.opacity=e.isIntersecting?'0':'1'; stick.style.pointerEvents=e.isIntersecting?'none':'auto'; });
+    },{threshold:.15}).observe(fin);
+  }
 })();
 </script>
 </body>
