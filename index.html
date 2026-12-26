@@ -141,6 +141,52 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.1vw,46px);l
 .card .playdot:after{content:"";margin-left:4px;border-left:16px solid #000;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
 
+/* before / after */
+.ba{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.bawrap{--p:50%;position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 50px 110px -50px rgba(255,230,0,.3);outline:none}
+.bawrap:focus-visible{border-color:var(--accent)}
+.bawrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bawrap video.after{clip-path:inset(0 0 0 var(--p))}
+.bal{position:absolute;top:16px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(6,6,9,.78);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.bal.b1{left:16px;color:#cfcfda}
+.bal.b2{right:16px;background:var(--accent);color:#000;border-color:var(--accent)}
+.badiv{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--accent);z-index:4;box-shadow:0 0 24px rgba(255,230,0,.65)}
+.badiv i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#000;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+.badiv i:before{content:"↔"}
+.bahint{position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:3;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(6,6,9,.78);border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:opacity .4s;pointer-events:none}
+.bawrap.touched .bahint{opacity:0}
+.balist{display:grid;gap:18px}
+.balist>div{position:relative;padding:22px 24px 22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.balist>div:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(255,255,255,.14)}
+.balist>div.hot:before{background:linear-gradient(180deg,var(--accent),var(--coral))}
+.balist b{display:block;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#cfcfda;margin-bottom:8px}
+.balist .hot b{color:var(--accent)}
+.balist span{display:block;color:#a9a9b8;font-size:16px;line-height:1.5}
+.bacols{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.bacols span{font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:#c4c4d2}
+.baquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.3;letter-spacing:-.02em;color:#e9e9f0}
+.baquote i{font-style:normal;color:var(--accent)}
+
+/* calc */
+.calc{margin-top:22px;border:1px solid var(--line);border-radius:24px;padding:30px 28px 26px;background:linear-gradient(180deg,rgba(255,230,0,.05),transparent 60%),var(--panel)}
+.calchead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
+.calchead b{display:block;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.calchead em{display:block;font-style:normal;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:520px}
+.calcval{text-align:right;white-space:nowrap}
+.calcval span{display:block;font-family:var(--display);font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--accent);letter-spacing:-.04em}
+.calcval small{display:block;margin-top:6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--accent) var(--f,20%),rgba(255,255,255,.1) var(--f,20%));outline:none;margin:0;display:block}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--accent);border:4px solid #0b0b10;box-shadow:0 0 0 1px var(--accent),0 10px 24px rgba(0,0,0,.5);cursor:grab}
+.calc input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #0b0b10;box-shadow:0 0 0 1px var(--accent);cursor:grab}
+.calcticks{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;font-weight:700;color:#6f6f7e}
+.calcrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.calcout{flex:1 1 260px}
+.calcout b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1}
+.calcout span{display:block;margin-top:8px;font-size:14.5px;color:#b0b0be}
+.calcsave{font-size:13.5px;font-weight:800;color:#0b0b10;background:var(--accent);padding:8px 13px;border-radius:999px;white-space:nowrap;transition:opacity .3s}
+.calcsave.zero{opacity:0}
+.calcrow .btn{flex:0 0 auto}
+
 /* timeline */
 .tl{margin-top:70px;border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
 .tlhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:22px}
@@ -245,6 +291,8 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   .stat{padding:26px 20px}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .steps{grid-template-columns:1fr 1fr}
+  .ba{grid-template-columns:1fr;gap:34px}
+  .bawrap{max-width:340px;margin:0 auto}
   .prices{grid-template-columns:1fr}
   .navlinks{display:none}
   .bigword{font-size:38vw}
@@ -262,6 +310,10 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   section{padding:80px 0}
   details .a{padding-right:0}
   .chip{font-size:12px;padding:8px 11px}
+  .calc{padding:24px 18px 22px}
+  .calchead{flex-direction:column;gap:14px}
+  .calcval{text-align:left}
+  .calcrow .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
@@ -323,7 +375,7 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     <div class="stat" data-reveal><b data-count="24" data-suffix=" ч">24 ч</b><span>от ссылки на выпуск до готовых файлов</span></div>
     <div class="stat" data-reveal style="--d:.08s"><b data-count="6" data-suffix="">6</b><span>самостоятельных историй с одного выпуска</span></div>
     <div class="stat" data-reveal style="--d:.16s"><b data-count="0" data-suffix=" ₽">0 ₽</b><span>за пробную нарезку — три ролика бесплатно</span></div>
-    <div class="stat" data-reveal style="--d:.24s"><b data-count="90" data-suffix="%">90%</b><span>роликов досматривают до конца — так устроен монтаж</span></div>
+    <div class="stat" data-reveal style="--d:.24s"><b data-count="60" data-suffix=" с">60 с</b><span>максимум на ролик — темп держит монтаж, а не хронометраж</span></div>
   </div>
 </div></section>
 
@@ -380,6 +432,27 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   </div>
 </div></section>
 
+<section id="beforeafter"><div class="wrap">
+  <div class="kicker">До и после</div>
+  <h2>Один и тот же момент —<br>два монтажа</h2>
+  <p class="sub">Слева — исходник, справа — наш ролик. Потяните ползунок: разница ровно в том, что видит зритель в первые секунды.</p>
+  <div class="ba" data-reveal>
+    <div class="bawrap" id="ba" role="slider" tabindex="0" aria-label="Сравнение: исходник и наш ролик" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <video id="baBefore" src="reels/web/ba_before.mp4" muted loop playsinline preload="metadata"></video>
+      <video id="baAfter" class="after" src="reels/web/ba_after.mp4" poster="posters/ba_after.jpg" muted loop playsinline preload="metadata"></video>
+      <span class="bal b1">исходник</span><span class="bal b2">наш ролик</span>
+      <span class="badiv" aria-hidden="true"><i></i></span>
+      <span class="bahint">тяните ↔</span>
+    </div>
+    <div class="balist">
+      <p class="baquote">Сюжет тот же. <i>Внимание — нет.</i></p>
+      <div><b>Было</b><span>18 секунд одного плана, без субтитров и акцентов: всё держится на звуке и терпении зрителя.</span></div>
+      <div class="hot"><b>Стало</b><span>Хук-фраза с первых кадров, субтитры с цветными акцентами, смена кадрирования на каждой фразе, вырезанные паузы, звук −14 LUFS.</span></div>
+      <div class="bacols"><span>0–3 с — хук</span><span>субтитры в кадре</span><span>jump-cut пауз</span><span>punch-zoom</span><span>−14 LUFS</span></div>
+    </div>
+  </div>
+</div></section>
+
 <section id="results"><div class="wrap">
   <div class="kicker">Результаты</div>
   <h2>Почему наш подход работает</h2>
@@ -427,6 +500,20 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
       <a class="btn g" href="https://t.me/marvel_way">Обсудить</a>
     </div>
   </div>
+
+  <div class="calc" id="calc" data-reveal>
+    <div class="calchead">
+      <div><b>Сколько роликов нужно в месяц?</b><em>Двиньте ползунок — подберём самый выгодный вариант из прайса. Без звёздочек и мелкого шрифта.</em></div>
+      <div class="calcval"><span id="calcN">6</span><small>роликов в месяц</small></div>
+    </div>
+    <input type="range" id="calcRange" min="1" max="30" value="6" step="1" aria-label="Роликов в месяц">
+    <div class="calcticks" aria-hidden="true"><span>1</span><span>6</span><span>12</span><span>18</span><span>24</span><span>30</span></div>
+    <div class="calcrow">
+      <div class="calcout"><b id="calcPrice">7 000 ₽</b><span id="calcPlan">1 выпуск — 6 роликов</span></div>
+      <div class="calcsave" id="calcSave">выгода 2 000 ₽</div>
+      <a class="btn p" id="calcBtn" href="https://t.me/marvel_way">Обсудить пакет<span class="arrow"></span></a>
+    </div>
+  </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -438,7 +525,7 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     <details><summary>Как быстро будут готовы ролики?<span class="pm"></span></summary><div class="a">Ссылка до 18:00 — файлы утром следующего дня. Один круг правок (заменить момент, поправить субтитры, перегнать обложку) входит в стоимость.</div></details>
     <details><summary>Субтитры не переврут имена и термины?<span class="pm"></span></summary><div class="a">Авто-субтитры действительно путают имена и специфику. Перед рендером я вычитываю текст и правлю вручную; для постоянных клиентов держу глоссарий имён и названий.</div></details>
     <details><summary>Кому принадлежат ролики и права?<span class="pm"></span></summary><div class="a">Работаю с владельцами контента и по их заказу: исходник ваш, ролики публикуете вы от своего канала. Никаких перезаливов чужих выпусков на сторонние аккаунты.</div></details>
-    <details><summary>Как оплатить?<span class="pm"></span></summary><div class="a">После того как посмотрели демо и сказали «да»: перевод по реквизитам или на карту, по договорённости — за выпуск или за месяц подписки. Работаем официально, по запросу — договор и закрывающие документы.</div></details>
+    <details><summary>Как оплатить?<span class="pm"></span></summary><div class="a">После того как посмотрели демо и сказали «да»: перевод по реквизитам или на карту — за выпуск или за месяц подписки. Условия и оферту пришлю до оплаты.</div></details>
   </div>
 </div></section>
 
@@ -574,6 +661,94 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
       if(who) msg+='\nКанал: '+who;
       window.open('https://t.me/marvel_way?text='+encodeURIComponent(msg),'_blank');
     });
+  }
+
+
+  // до / после: синхронные видео + перетаскиваемый ползунок
+  var ba=document.getElementById('ba');
+  if(ba){
+    var vb=document.getElementById('baBefore'), va=document.getElementById('baAfter');
+    var bap=50, badrag=false, baauto=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, baseen=false, bat0=performance.now();
+    function base(v){
+      bap=Math.max(2,Math.min(98,v));
+      ba.style.setProperty('--p', bap.toFixed(1)+'%');
+      ba.setAttribute('aria-valuenow', Math.round(bap));
+    }
+    base(50);
+    function bax(e){ var r=ba.getBoundingClientRect(); return ((e.clientX-r.left)/r.width)*100; }
+    function bamove(e){ base(bax(e)); }
+    function baend(){ if(!badrag) return; badrag=false; ba.removeEventListener('pointermove',bamove); }
+    ba.addEventListener('pointerdown',function(e){
+      badrag=true; baauto=false; ba.classList.add('touched');
+      if(ba.setPointerCapture) ba.setPointerCapture(e.pointerId);
+      base(bax(e));
+      ba.addEventListener('pointermove',bamove);
+    });
+    ba.addEventListener('pointerup',baend);
+    ba.addEventListener('pointercancel',baend);
+    ba.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); baauto=false; ba.classList.add('touched'); base(bap+(e.key==='ArrowLeft'?-4:4)); }
+    });
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        baseen=e.isIntersecting;
+        if(baseen){
+          if(!va.getAttribute('src')){ va.setAttribute('src', va.dataset.src||va.src); }
+          va.preload='auto'; vb.preload='auto';
+          va.play().catch(function(){}); vb.play().catch(function(){});
+        } else { va.pause(); vb.pause(); }
+      });
+    },{threshold:.25}).observe(ba);
+    (function baloop(){
+      var now=performance.now();
+      if(baseen){
+        if(baauto && !badrag){ base(50+38*Math.sin((now-bat0)/1250)); }
+        if(!badrag && va.readyState>2 && vb.readyState>2){
+          var d=va.currentTime-vb.currentTime;
+          if(d>0.08 || d<-0.08){ try{ vb.currentTime=va.currentTime; }catch(err){} }
+        }
+      }
+      requestAnimationFrame(baloop);
+    })();
+  }
+
+  // калькулятор пакета
+  var cr=document.getElementById('calcRange');
+  if(cr){
+    var cN=document.getElementById('calcN'), cPrice=document.getElementById('calcPrice'),
+        cPlan=document.getElementById('calcPlan'), cSave=document.getElementById('calcSave'), cBtn=document.getElementById('calcBtn');
+    function rub(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+' ₽'; }
+    function calcUpdate(){
+      var n=parseInt(cr.value,10)||1;
+      cr.style.setProperty('--f', (((n-1)/29)*100).toFixed(1)+'%');
+      var single=n*1500;
+      // комплект: полные выпуски по 7 000 ₽ + остаток поштучно (5 остаточных дешевле добить до полного выпуска)
+      var k=Math.floor(n/6), rr=n%6, tail=Math.min(rr*1500, rr>0?7000:0);
+      var setsCost=k*7000+tail;
+      var subCost=(n>=21&&n<=24)?24000:Infinity;
+      var best='single', cost=single;
+      if(setsCost<cost){ best='sets'; cost=setsCost; }
+      if(subCost<cost){ best='sub'; cost=subCost; }
+      cN.textContent=n;
+      cPrice.textContent=rub(cost);
+      if(best==='single'){ cPlan.textContent='Поштучно: '+n+' × 1 500 ₽ · срок 24 часа'; }
+      else if(best==='sets'){
+        var plan='';
+        if(k>0) plan=k+(k===1?' выпуск':' вып.')+' × 7 000 ₽';
+        if(rr===0 && k>0) plan+=' — ровно '+(k*6)+' роликов';
+        else if(rr===5){ plan=(k+1)+((k+1)===1?' выпуск':' вып.')+' × 7 000 ₽ — '+((k+1)*6)+' роликов, остаток в запас'; }
+        else if(rr>0 && k>0) plan+=' + '+rr+' × 1 500 ₽';
+        else plan=n+' × 1 500 ₽';
+        cPlan.textContent=plan+' · срок 24 часа';
+      }
+      else { cPlan.textContent='Подписка: 4 выпуска = 24 ролика в месяц'; }
+      var sv=single-cost;
+      cSave.textContent='выгода '+rub(sv)+' против поштучно';
+      cSave.classList.toggle('zero', sv<=0);
+      cBtn.href='https://t.me/marvel_way?text='+encodeURIComponent('Привет! Нужно примерно '+n+' роликов в месяц. Подскажите, какой пакет подойдёт?');
+    }
+    cr.addEventListener('input',calcUpdate);
+    calcUpdate();
   }
 
   // скрыть липкую кнопку, когда на экране финальный блок
