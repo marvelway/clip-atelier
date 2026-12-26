@@ -143,7 +143,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.1vw,46px);l
 
 /* before / after */
 .ba{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.bawrap{--p:50%;position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 50px 110px -50px rgba(255,230,0,.3);outline:none}
+.bawrap{--p:50%;position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 50px 110px -50px rgba(255,230,0,.3);outline:none}
 .bawrap:focus-visible{border-color:var(--accent)}
 .bawrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .bawrap video.after{clip-path:inset(0 0 0 var(--p))}
@@ -438,7 +438,7 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
   <p class="sub">Слева — исходник, справа — наш ролик. Потяните ползунок: разница ровно в том, что видит зритель в первые секунды.</p>
   <div class="ba" data-reveal>
     <div class="bawrap" id="ba" role="slider" tabindex="0" aria-label="Сравнение: исходник и наш ролик" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <video id="baBefore" src="reels/web/ba_before.mp4" muted loop playsinline preload="metadata"></video>
+      <video id="baBefore" src="reels/web/ba_before.mp4" poster="posters/ba_before.jpg" muted loop playsinline preload="metadata"></video>
       <video id="baAfter" class="after" src="reels/web/ba_after.mp4" poster="posters/ba_after.jpg" muted loop playsinline preload="metadata"></video>
       <span class="bal b1">исходник</span><span class="bal b2">наш ролик</span>
       <span class="badiv" aria-hidden="true"><i></i></span>
@@ -670,7 +670,9 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     var vb=document.getElementById('baBefore'), va=document.getElementById('baAfter');
     var bap=50, badrag=false, baauto=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, baseen=false, bat0=performance.now();
     function base(v){
-      bap=Math.max(2,Math.min(98,v));
+      v=Math.round(v*10)/10;
+      if(Math.abs(v-bap)<0.3 && base.inited) return;
+      bap=Math.max(2,Math.min(98,v)); base.inited=true;
       ba.style.setProperty('--p', bap.toFixed(1)+'%');
       ba.setAttribute('aria-valuenow', Math.round(bap));
     }
@@ -679,7 +681,7 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
     function bamove(e){ base(bax(e)); }
     function baend(){ if(!badrag) return; badrag=false; ba.removeEventListener('pointermove',bamove); }
     ba.addEventListener('pointerdown',function(e){
-      badrag=true; baauto=false; ba.classList.add('touched');
+      badrag=true; baauto=false; ba.classList.add('touched'); bakick();
       if(ba.setPointerCapture) ba.setPointerCapture(e.pointerId);
       base(bax(e));
       ba.addEventListener('pointermove',bamove);
@@ -697,19 +699,26 @@ footer{padding:44px 0 60px;display:flex;justify-content:space-between;gap:18px;f
           va.preload='auto'; vb.preload='auto';
           va.play().catch(function(){}); vb.play().catch(function(){});
         } else { va.pause(); vb.pause(); }
+        bakick();
       });
     },{threshold:.25}).observe(ba);
-    (function baloop(){
-      var now=performance.now();
+    function baloop(now){
       if(baseen){
         if(baauto && !badrag){ base(50+38*Math.sin((now-bat0)/1250)); }
-        if(!badrag && va.readyState>2 && vb.readyState>2){
+        if(!badrag && va.readyState>2 && vb.readyState>2 && (now-(baloop.lastSync||0))>250){
+          baloop.lastSync=now;
           var d=va.currentTime-vb.currentTime;
           if(d>0.08 || d<-0.08){ try{ vb.currentTime=va.currentTime; }catch(err){} }
         }
       }
-      requestAnimationFrame(baloop);
-    })();
+      if(baseen || badrag){ requestAnimationFrame(baloop); }
+      else { baloop.off=true; }
+    }
+    baloop.off=true;
+    function bakick(){ if(baloop.off){ baloop.off=false; requestAnimationFrame(baloop); } }
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ bakick(); } });
+    },{threshold:.1}).observe(ba);
   }
 
   // калькулятор пакета
