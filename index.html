@@ -85,7 +85,10 @@ nav.solid{background:rgba(8,9,11,.86);backdrop-filter:blur(12px);border-color:va
 /* HERO */
 .hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:148px 0 76px;border-bottom:1px solid var(--line)}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 540px at 80% 20%,rgba(255,230,0,.17),transparent 62%)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:end}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr .7fr;grid-template-areas:"a p" "b p";column-gap:44px;align-items:end}
+.hero-copy{grid-area:a}
+.hero-rest{grid-area:b}
+.phonewrap{grid-area:p}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,6.5vw,98px);line-height:.93;letter-spacing:-.005em;text-transform:uppercase;margin:0 0 24px}
 h1 em{font-style:normal;color:var(--acc)}
 h1 .w{display:inline-block;opacity:0;animation:wup .9s var(--ease) forwards}
@@ -256,14 +259,9 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
 
 @media(max-width:1000px){
   .hero{min-height:0;padding:120px 0 64px}
-  .hero .wrap{grid-template-columns:1fr;gap:10px;align-items:start}
-  .hero-copy{display:contents}
-  h1{order:1;font-size:clamp(38px,11vw,84px);margin-bottom:4px}
-  .phonewrap{order:2;justify-content:center;margin:8px 0 14px}
-  .lead{order:3}
-  .cta{order:4}
-  .fine{order:5}
-  .meta{order:6}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"a" "p" "b";align-items:start}
+  .phonewrap{justify-content:center;margin:10px 0 14px}
+  h1{font-size:clamp(38px,11vw,84px);margin-bottom:0}
   .phone{width:min(196px,52%)}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:26px 22px}
@@ -374,6 +372,15 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
         <span class="w" style="animation-delay:.29s">выпуска</span>
         <span class="w" style="animation-delay:.38s"><em>за 24 часа</em></span>
       </h1>
+    </div>
+    <div class="phonewrap">
+      <div class="phone">
+        <video id="heroVid" src="reels/web/03_predam.mp4" poster="posters/03_predam.jpg" muted loop playsinline preload="none"></video>
+        <span class="spec">0:41</span>
+      </div>
+    </div>
+
+    <div class="hero-rest">
       <p class="lead">Подкаст, стрим или интервью превращаем в серию вертикальных роликов: находим моменты, которые досматривают, режем под 9:16, вшиваем субтитры и хук в первые секунды. Вы присылаете ссылку — получаете готовые файлы.</p>
       <div class="cta">
         <a class="btn p" data-gc="cta-hero" href="https://t.me/marvel_way">3 ролика бесплатно<span class="arrow"></span></a>
@@ -384,12 +391,6 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
         <div><b>24 ч</b><span>от ссылки до файлов</span></div>
         <div><b>0 ₽</b><span>первые 3 ролика</span></div>
         <div><b>1080×1920</b><span>вертикаль 9:16</span></div>
-      </div>
-    </div>
-    <div class="phonewrap">
-      <div class="phone">
-        <video id="heroVid" src="reels/web/03_predam.mp4" poster="posters/03_predam.jpg" muted loop playsinline preload="none"></video>
-        <span class="spec">0:41</span>
       </div>
     </div>
   </div>
@@ -575,7 +576,7 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
   // hero-видео стартует после первой отрисовки (постер виден сразу)
   var hv=document.getElementById('heroVid');
   if(hv){
-    var kickHero=function(){ hv.preload='auto'; hv.play().catch(function(){}); };
+    var kickHero=function(){ hv.muted=true; hv.defaultMuted=true; hv.preload='auto'; hv.play().catch(function(){}); };
     if(document.readyState==='complete') setTimeout(kickHero,150);
     else window.addEventListener('load',function(){ setTimeout(kickHero,150); });
     new IntersectionObserver(function(es){ es.forEach(function(e){
