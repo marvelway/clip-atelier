@@ -245,6 +245,7 @@ details .a{padding:0 70px 28px 0;color:#a6acb5;font-size:16.5px;line-height:1.6;
 .band-cta .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 
 footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#6d737c;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:2}
+footer a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(255,230,0,.35);padding-bottom:1px;transition:border-color .2s}footer a:hover{border-color:var(--acc)}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(4,5,7,.9);padding:24px}
@@ -535,12 +536,13 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
   <p class="leadform-note">Откроется чат в Telegram с готовым сообщением — останется нажать «отправить».</p>
   <div class="row">
     <a class="btn g" data-gc="cta-direct" href="https://t.me/marvel_way">Написать в Telegram напрямую</a>
-    <span class="nick">Telegram: <span class="copy" id="copyNick">@marvel_way</span></span>
+    <span class="nick">Telegram: <span class="copy" id="copyNick">@marvel_way</span> · канал <a href="https://t.me/bratec_clip" target="_blank" rel="noopener" data-gc="to-channel" style="color:var(--acc);text-decoration:none">@bratec_clip</a></span>
   </div>
 </div></section>
 
 <footer class="wrap">
   <span>© 2026 Клип-ателье · Shorts из длинного контента</span>
+  <a href="https://t.me/bratec_clip" target="_blank" rel="noopener" data-gc="to-channel">Канал с примерами · @bratec_clip</a>
   <span>YouTube Shorts · Reels · VK Клипы</span>
 </footer>
 
@@ -750,6 +752,13 @@ footer{padding:38px 0 52px;display:flex;justify-content:space-between;gap:16px;f
     calcUpdate();
   }
 
+})();
+// источник перехода из Telegram-канала и других каналов: ?src=tg -> событие src-tg в GoatCounter
+(function(){
+  var m=location.search.match(/[?&]src=([a-z0-9_-]+)/i); if(!m) return;
+  var tag='src-'+m[1].toLowerCase(), sent=false;
+  function fire(){ if(sent) return; sent=true; gc(tag); }
+  window.addEventListener('load', fire); setTimeout(fire, 2500);
 })();
 </script>
 <script data-goatcounter="https://clip-atelier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
